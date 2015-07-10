@@ -118,15 +118,170 @@ $ catkin_make
 $ catkin_make install  # (optionally)
 ```
 The above commands will build any catkin projects found in the src folder.
+## Building your package
+You should already have a catkin workspace and a new catkin package called beginner_tutorials from the previous tutorial, Creating a Package. Go into the catkin workspace if you are not already there and look in the src folder: 
+```
+$ cd ~/catkin_ws/
+$ ls src
+```
+```
+beginner_tutorials/  CMakeLists.txt@  
+```
+You should see that there is a folder called beginner_tutorials which you created with catkin_create_pkg in the previous tutorial. We can now build that package using catkin_make: 
+```
+$ catkin_make
+```
+You should see a lot of output from cmake and them make, which should be similar to this: 
+```
+Base path: /home/user/catkin_ws
+Source space: /home/user/catkin_ws/src
+Build space: /home/user/catkin_ws/build
+Devel space: /home/user/catkin_ws/devel
+Install space: /home/user/catkin_ws/install
+####
+#### Running command: "cmake /home/user/catkin_ws/src
+-DCATKIN_DEVEL_PREFIX=/home/user/catkin_ws/devel
+-DCMAKE_INSTALL_PREFIX=/home/user/catkin_ws/install" in "/home/user/catkin_ws/build"
+####
+-- The C compiler identification is GNU 4.2.1
+-- The CXX compiler identification is Clang 4.0.0
+-- Checking whether C compiler has -isysroot
+-- Checking whether C compiler has -isysroot - yes
+-- Checking whether C compiler supports OSX deployment target flag
+-- Checking whether C compiler supports OSX deployment target flag - yes
+-- Check for working C compiler: /usr/bin/gcc
+-- Check for working C compiler: /usr/bin/gcc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Using CATKIN_DEVEL_PREFIX: /tmp/catkin_ws/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/groovy
+-- This workspace overlays: /opt/ros/groovy
+-- Found PythonInterp: /usr/bin/python (found version "2.7.1") 
+-- Found PY_em: /usr/lib/python2.7/dist-packages/em.pyc
+-- Found gtest: gtests will be built
+-- catkin 0.5.51
+-- BUILD_SHARED_LIBS is on
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- ~~  traversing packages in topological order:
+-- ~~  - beginner_tutorials
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- +++ add_subdirectory(beginner_tutorials)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/user/catkin_ws/build
+####
+#### Running command: "make -j4" in "/home/user/catkin_ws/build"
+####
+```
+# Understanding ROS Nodes
+## Quick Overview of Graph Concepts
+- Nodes: A node is an executable that uses ROS to communicate with other nodes.
+- Messages: ROS data type used when subscribing or publishing to a topic.
+- Topics: Nodes can publish messages to a topic as well as subscribe to a topic to receive messages.
+- Master: Name service for ROS (i.e. helps nodes find each other)
+- rosout: ROS equivalent of stdout/stderr
+- roscore: Master + rosout + parameter server (parameter server will be introduced later) 
 
-##
-A little desciption
+## Nodes
+A node really isn't much more than an executable file within a ROS package. ROS nodes use a ROS client library to communicate with other nodes. Nodes can publish or subscribe to a Topic. Nodes can also provide or use a Service. 
 
-Task to do
+## Client Libraries
+ROS client libraries allow nodes written in different programming languages to communicate:
+  - rospy = python client library
+  - roscpp = c++ client library 
+
+## roscore
+roscore is the first thing you should run when using ROS.
+
+Please run: 
 ```
-code blocks to execute
+$ roscore
 ```
-again little descriptions
+You will see something similar to:
 ```
-and corresponding code
+... logging to ~/.ros/log/9cf88ce4-b14d-11df-8a75-00251148e8cf/roslaunch-machine_name-13039.log
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+started roslaunch server http://machine_name:33919/
+ros_comm version 1.4.7
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosversion
+ * /rosdistro
+
+NODES
+
+auto-starting new master
+process[master]: started with pid [13054]
+ROS_MASTER_URI=http://machine_name:11311/
+
+setting /run_id to 9cf88ce4-b14d-11df-8a75-00251148e8cf
+process[rosout-1]: started with pid [13067]
+started core service [/rosout]
 ```
+## Using rosnode
+Open up a new terminal, and let's use rosnode to see what running roscore did...
+> Note: When opening a new terminal your environment is reset and your ~/.bashrc file is sourced. If you have trouble running commands like rosnode then you might need to add some environment setup files to your ~/.bashrc or manually re-source them.
+
+rosnode displays information about the ROS nodes that are currently running. The rosnode list command lists these active nodes:
+```
+$ rosnode list
+```
+You will see:
+```
+/rosout
+```
+This showed us that there is only one node running: rosout. This is always running as it collects and logs nodes' debugging output.
+
+The rosnode info command returns information about a specific node. 
+```
+$ rosnode info /rosout
+```
+This gave us some more information about rosout, such as the fact that it publishes /rosout_agg.
+```
+------------------------------------------------------------------------
+Node [/rosout]
+Publications:
+ * /rosout_agg [rosgraph_msgs/Log]
+
+Subscriptions:
+ * /rosout [unknown type]
+
+Services:
+ * /rosout/set_logger_level
+ * /rosout/get_loggers
+
+contacting node http://machine_name:54614/ ...
+Pid: 5092
+```
+## Using rosrun
+rosrun allows you to use the package name to directly run a node within a package (without having to know the package path).  
+Usage:  
+```
+$ rosrun [package_name] [node_name]
+```
+So now we can run the turtlesim_node in the turtlesim package.  
+Then, in a new terminal:
+```
+$ rosrun turtlesim turtlesim_node
+```
+You will see the turtlesim window.  
+In a new terminal:
+```
+$ rosnode list
+```
+You will see something similar to:
+```
+/rosout
+/turtlesim
+```
+Press Ctrl+C to quit a process in the terminal. like the turtlesim_node.
