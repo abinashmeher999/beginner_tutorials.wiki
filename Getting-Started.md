@@ -285,3 +285,6 @@ You will see something similar to:
 /turtlesim
 ```
 Press Ctrl+C to quit a process in the terminal. like the turtlesim_node.
+
+# rviz
+Please follow the tutorials from [here](http://wiki.ros.org/rviz/UserGuide)
