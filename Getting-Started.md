@@ -311,4 +311,41 @@ ls /usr/share/gazebo-4.0/worlds
 ```
 
 # rviz
-Please follow the tutorials from [here](http://wiki.ros.org/rviz/UserGuide)
+## Startup
+You might have to run a line such as
+```
+source /opt/ros/indigo/setup.bash
+roscore &
+```
+Then start the visualizer:
+```
+rosrun rviz rviz
+```
+When rviz starts for the first time, you will see an empty window: 
+# Image1 emptywindow
+The big black thing is the 3D view (empty because there is nothing to see). On the left is the Displays list, which will show any displays you have loaded. Right now it just contains the global options and the time view. On the right are some of the other panels, described below. 
+
+## Displays
+A display is something that draws something in the 3D world, and likely has some options available in the displays list. An example is a point cloud, the robot state, etc. 
+### Adding a new display
+To add a display, click the Add button at the bottom: 
+#Image2Addbutton
+This will pop up the new display dialog: 
+#Image3newdisplay
+The list at the top contains the display type. The type details what kind of data this display will visualize. The text box in the middle gives a description of the selected display type. Finally, you must give the display a unique name. If you have, for example, two laser scanners on your robot, you might create two "Laser Scan" displays named "Laser Base" and "Laser Head".
+
+### Display Properties
+Each display gets its own list of properties. For example:
+#Image4display_properties_example.png
+
+### Display Status
+Each display gets its own status to help let you know if everything is OK or not. The status can be one of 4: OK, Warning, Error and Disabled. The status is indicated in the display's title by the background color, as well as in the Status category that you can see if the display is expanded:
+
+#image5displays_with_all_statuses.png
+
+The Status category also expands to show specific status information. This information is different for different displays, and the messages should be self explanatory.
+
+### Moving Displays
+
+You can move a display up or down in the list with the arrow buttons to the right of the Add/Remove buttons: #Image6move_display.png
+
