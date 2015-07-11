@@ -321,31 +321,56 @@ Then start the visualizer:
 ```
 rosrun rviz rviz
 ```
-When rviz starts for the first time, you will see an empty window: 
-# Image1 emptywindow
+When rviz starts for the first time, you will see an empty window:  
+![Empty Window](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/emptywindow.png)  
 The big black thing is the 3D view (empty because there is nothing to see). On the left is the Displays list, which will show any displays you have loaded. Right now it just contains the global options and the time view. On the right are some of the other panels, described below. 
 
 ## Displays
 A display is something that draws something in the 3D world, and likely has some options available in the displays list. An example is a point cloud, the robot state, etc. 
 ### Adding a new display
-To add a display, click the Add button at the bottom: 
-#Image2Addbutton
-This will pop up the new display dialog: 
-#Image3newdisplay
+To add a display, click the Add button at the bottom:   
+![Add Button](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/addbutton.png)  
+This will pop up the new display dialog:  
+![New Display](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/newdisplay.png)  
 The list at the top contains the display type. The type details what kind of data this display will visualize. The text box in the middle gives a description of the selected display type. Finally, you must give the display a unique name. If you have, for example, two laser scanners on your robot, you might create two "Laser Scan" displays named "Laser Base" and "Laser Head".
 
 ### Display Properties
-Each display gets its own list of properties. For example:
-#Image4display_properties_example.png
+Each display gets its own list of properties. For example:  
+![Display Properties](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/displayprop.png)  
 
 ### Display Status
-Each display gets its own status to help let you know if everything is OK or not. The status can be one of 4: OK, Warning, Error and Disabled. The status is indicated in the display's title by the background color, as well as in the Status category that you can see if the display is expanded:
-
-#image5displays_with_all_statuses.png
+Each display gets its own status to help let you know if everything is OK or not. The status can be one of 4: OK, Warning, Error and Disabled. The status is indicated in the display's title by the background color, as well as in the Status category that you can see if the display is expanded:  
+![Display Status](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/displaystatus.png)  
 
 The Status category also expands to show specific status information. This information is different for different displays, and the messages should be self explanatory.
 
 ### Moving Displays
 
-You can move a display up or down in the list with the arrow buttons to the right of the Add/Remove buttons: #Image6move_display.png
+You can move a display up or down in the list with the arrow buttons to the right of the Add/Remove buttons:  
+![Moving Displays](https://github.com/abinashmeher999/beginner_tutorials/blob/master/images/movingdisplays.png)  
 
+### Built-in Display Types
+| Name           | Description    | Messages Used |
+| :------------- | :------------- | :------------ |
+|Axes            |Displays a set of Axes|         |
+|Effort          |Shows the effort being put into each revolute joint of a robot.|sensor_msgs/JointStates|
+|Camera          |Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.|sensor_msgs/Image, sensor_msgs/CameraInfo|
+|Grid            |Displays a 2D or 3D grid along a plane|  |
+|Grid Cells      |Draws cells from a grid, usually obstacles from a costmap from the navigation stack.|nav_msgs/GridCells|
+|Image  |Creates a new rendering window with an Image. Unlike the Camera display, this display does not use a CameraInfo. Version: Diamondback+|sensor_msgs/Image|
+|InteractiveMarker  |Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them. Version: Electric+|visualization_msgs/InteractiveMarker|
+|Laser Scan  |Shows data from a laser scan, with different options for rendering modes, accumulation, etc.|sensor_msgs/LaserScan|
+|Map|Displays a map on the ground plane.|nav_msgs/OccupancyGrid|
+|Markers|Allows programmers to display arbitrary primitive shapes through a topic|visualization_msgs/Marker, visualization_msgs/MarkerArray|
+|Path|Shows a path from the navigation stack.|nav_msgs/Path|
+|Point|Draws a point as a small sphere.|geometry_msgs/PointStamped|
+|Pose|Draws a pose as either an arrow or axes.|geometry_msgs/PoseStamped|
+|Pose Array|Draws a "cloud" of arrows, one for each pose in a pose array|geometry_msgs/PoseArray|
+|Point Cloud(2)|Shows data from a point cloud, with different options for rendering modes, accumulation, etc.|sensor_msgs/PointCloud, sensor_msgs/PointCloud2|
+|Polygon|Draws the outline of a polygon as lines.|geometry_msgs/Polygon|
+|Odometry|Accumulates odometry poses from over time.|nav_msgs/Odometry|
+|Range|Displays cones representing range measurements from sonar or IR range sensors. Version: Electric+|sensor_msgs/Range|
+|RobotModel|Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).| |
+|TF|Displays the tf transform hierarchy.| |
+|Wrench|Draws a wrench as arrow (force) and arrow + circle (torque)|geometry_msgs/WrenchStamped|
+|Oculus|Renders the RViz scene to an Oculus headset| |
