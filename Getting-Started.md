@@ -286,5 +286,29 @@ You will see something similar to:
 ```
 Press Ctrl+C to quit a process in the terminal. like the turtlesim_node.
 
+# Gazebo
+## Run Gazebo
+These three steps will run Gazebo with a default world.
+
+1. Install Gazebo.
+1. Open a terminal. On most Ubuntu systems you can press CTRL+ALT+t
+1. Start Gazebo by entering the following at the command prompt.
+```
+gazebo
+```
+
+## Run Gazebo with a robot
+Let's simulate something a bit more interesting by loading a world with a pioneer2dx.
+1. Open a terminal and enter the following command.
+```
+gazebo worlds/pioneer2dx.world
+```
+**Where are the worlds located?**  
+You may have noticed the mysterious worlds/pioneer2dx.world argument in the above command. This instructs gazebo to find the pioneer2dx.world file, and load it on start.  
+World files are located in a versioned system directory, for example /usr/share/gazebo-4.0 on Ubuntu. If you have Gazebo 4.0 installed on Ubuntu, in a terminal type the following to see a complete list of worlds.  
+```
+ls /usr/share/gazebo-4.0/worlds
+```
+
 # rviz
 Please follow the tutorials from [here](http://wiki.ros.org/rviz/UserGuide)
