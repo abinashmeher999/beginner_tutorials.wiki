@@ -975,12 +975,13 @@ Here spawn_model from gazebo package is a convenience command-line tool for acce
 
 For detailed tutorials see [here](http://gazebosim.org/tutorials?tut=ros_roslaunch&cat=connect_ros)
 
-To start working with gazebo follow complete these tutorials
-[Make a mobile robot](http://gazebosim.org/tutorials/?tut=build_robot)
-[Attach Meshes](http://gazebosim.org/tutorials/?tut=attach_meshes)
-[Add a sensor to your robot](http://gazebosim.org/tutorials/?tut=add_laser)
-[Model Editor](http://gazebosim.org/tutorials?tut=model_editor&cat=model_editor_top)
-[Building a World](http://gazebosim.org/tutorials?tut=build_world&cat=build_world)
+To start working with gazebo follow complete these tutorials  
+
+1. [Make a mobile robot](http://gazebosim.org/tutorials/?tut=build_robot)
+1. [Attach Meshes](http://gazebosim.org/tutorials/?tut=attach_meshes)
+1. [Add a sensor to your robot](http://gazebosim.org/tutorials/?tut=add_laser)
+1. [Model Editor](http://gazebosim.org/tutorials?tut=model_editor&cat=model_editor_top)
+1. [Building a World](http://gazebosim.org/tutorials?tut=build_world&cat=build_world)
 
 # rviz
 ## Startup
