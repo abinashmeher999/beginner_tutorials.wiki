@@ -286,6 +286,23 @@ You will see something similar to:
 ```
 Press Ctrl+C to quit a process in the terminal. like the turtlesim_node.
 
+## Writing a simple publisher and subscriber
+This tutorial covers how to write a publisher and subscriber node in C++.
+
+Follow the tutorial [here](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29)
+
+## Writing a simple service and client
+This tutorial covers how to write a service and client node in C++.
+
+Follow the tutorial [here](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29)
+
+## Recording and Playing back data
+This tutorial will teach you how to record data from a running ROS system into a .bag file, and then to play back the data to produce similar behavior in a running system.
+
+Keywords: data, rosbag, record, play, info, bag
+
+Follow the tutorials [here](http://wiki.ros.org/ROS/Tutorials/Recording%20and%20playing%20back%20data)
+
 # Gazebo
 ## Run Gazebo
 These three steps will run Gazebo with a default world.
